@@ -46,36 +46,64 @@ assert_equal(check_target(1.5, 2.0), "Your target factor of safety was not met."
 @route
 def index(state: State) -> Page:
     return Page(state, [
-        "Normal Stress and Factor of Safety Calculator",
+        Header(
+            "NORMAL STRESS AND FACTOR OF SAFETY CALCULATOR",
+            style_text_align="center",
+            style_font_size="32px",
+            style_font_weight="bold"
+        ),
+        Text(
+            "Welcome! Use this website to calculate normal stress and factor of safety.",
+            style_text_align="center",
+            style_display="block",
+            style_width="100%"
+    ),
         "\n",
-        "Welcome! This calculator helps you calculate normal stress and determine the factor of safety for a material.",
+        Button("Open Calculator", "calculator",
+               style_display="block",
+               style_margin="10px auto"),
         "\n",
-        "Use this website to enter your information and see your results.",
-        Button("Open Calculator", "calculator"),
-        Button("View History", "history"),
-        Button("About", "about")
+        Button("View History", "history",
+               style_display="block",
+               style_margin="10px auto"),
+        "\n",
+        Button("About", "about",
+               style_display="block",
+               style_margin="10px auto")
     ])
 @route
 def calculator(state: State) -> Page:
     return Page(state, [
-        "Normal Stress Calculator",
+        Header(
+            "NORMAL STRESS CALCULATOR",
+            style_text_align="center",
+            style_font_size="32px",
+            style_font_weight="bold"
+        ),
+        Text(
+            "Enter your engineering information below:",
+            style_text_align="center"
+        ),
         "\n",
-        "Enter the following information:",
-        "\n",
-        "Applied Force (N):",
+        Text("Applied Force (N):", style_text_align="center"),
         TextBox("force_input"),
         "\n",
-        "Cross-Sectional Area (mm^2):",
+        Text("Cross-Sectional Area (mm^2):", style_text_align="center"),
         TextBox("area_input"),
         "\n",
-        "Yield Strength (MPa):",
+        Text("Yield Strength (MPa):", style_text_align="center"),
         TextBox("yield_strength"),
         "\n",
-        "Target Factor of Safety:",
+        Text("Target Factor of Safety:", style_text_align="center"),
         TextBox("target_fos_input"),
         "\n",
-        Button("Submit", "calculate"),
-        Button("Back Home", "index"),
+        Button("Calculate", "calculate",
+               style_display="block",
+               style_margin="10px auto"),
+        "\n",
+        Button("Back Home", "index",
+               style_display="block",
+               style_margin="10px auto")
     ])
 @route
 def calculate(state: State, force_input: str, area_input: str,
